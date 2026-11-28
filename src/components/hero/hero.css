@@ -1,151 +1,97 @@
-﻿.poster-hero {
+.poster-hero {
   position: relative;
   min-height: min(1000px, calc(100svh - 72px));
   overflow: hidden;
   isolation: isolate;
-  padding: 30px var(--page-padding) 36px;
+  padding: 30px var(--page-padding) 64px;
   background:
-    radial-gradient(ellipse at 56% 44%, rgba(119,123,124,.16), transparent 48%),
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(119, 123, 124, 0.17),
+      transparent 55%
+    ),
     var(--color-graphite);
   color: var(--color-warm-white);
 }
 
+/* Background texture */
+
 .poster-hero::before {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0;
-  background-image: radial-gradient(rgba(232,229,222,.32) .7px, transparent .7px);
+  background-image: radial-gradient(
+    rgba(232, 229, 222, 0.32) 0.7px,
+    transparent 0.7px
+  );
   background-size: 18px 18px;
-  mask-image: linear-gradient(90deg, transparent 10%, black 45%, black 90%, transparent);
-  opacity: .28;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 5%,
+    black 45%,
+    black 90%,
+    transparent
+  );
+  opacity: 0.22;
   content: "";
   pointer-events: none;
 }
 
-.poster-topline {
-  position: relative;
-  z-index: 5;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+/* Network layer — preserve the existing canvas implementation */
+
+.poster-hero > .poster-network {
+  z-index: 0;
+  pointer-events: none;
 }
 
-.poster-wordmark {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-family: var(--font-display);
-  font-size: clamp(25px, 3vw, 38px);
-  font-weight: 700;
-  letter-spacing: -.065em;
-}
-
-.poster-wordmark span {
-  color: var(--color-stone);
-}
-
-.poster-wordmark i {
-  width: 48px;
-  height: 2px;
-  background: var(--color-warm-white);
-}
-
-.poster-topline > p {
-  margin: 8px 0 0;
-  color: var(--color-silver);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: .2em;
-}
-
-.poster-topline > p span {
-  padding: 0 7px;
-  color: var(--color-warm-white);
-}
+/* Main composition */
 
 .poster-stage {
   position: relative;
-  min-height: clamp(620px, 78vw, 850px);
-  margin-top: 12px;
-}
-
-.poster-network {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
+  z-index: 1;
   display: grid;
-  place-items: center;
-  overflow: hidden;
+  min-height: clamp(680px, calc(100svh - 110px), 900px);
+  align-content: center;
+  justify-items: center;
+  margin-top: 0;
+  padding: 90px 0 75px;
 }
 
-.poster-network__globe {
-  position: absolute;
-  top: 7%;
-  left: 50%;
-  width: min(70vw, 730px);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border: 1px solid rgba(232,229,222,.2);
-  border-radius: 50%;
-  background-image: radial-gradient(rgba(232,229,222,.65) .9px, transparent 1px);
-  background-size: 9px 9px;
-  mask-image: radial-gradient(circle, black 35%, transparent 72%);
-  opacity: .62;
-}
+/* Portrait positioning only.
+   Existing image, mask and reveal animation remain unchanged. */
 
-.poster-network__orbit {
-  position: absolute;
-  top: 15%;
-  left: 50%;
-  width: min(76vw, 850px);
-  aspect-ratio: 1.25;
-  border: 1px solid rgba(232,229,222,.17);
-  border-radius: 50%;
-  transform: translateX(-50%) rotate(-24deg);
-}
 
-.poster-network__orbit--two {
-  width: min(67vw, 740px);
-  transform: translateX(-50%) rotate(32deg) scaleY(.75);
-}
 
-.poster-network__connections {
-  position: absolute;
-  top: 5%;
-  left: 50%;
-  width: min(78%, 850px);
-  height: 90%;
-  transform: translateX(-50%);
-  overflow: visible;
-}
+/* Text and action group */
 
-.poster-network__connections path {
-  stroke: rgba(232,229,222,.22);
-  stroke-width: 1;
-}
-
-.poster-network__connections circle {
-  fill: var(--color-warm-white);
-  opacity: .82;
+.poster-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .poster-typography {
-  position: absolute;
-  z-index: 3;
-  top: 14%;
-  left: 0;
-  width: 38%;
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .poster-eyebrow {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
-  margin: 0 0 32px;
+  margin: 0 0 clamp(26px, 4vw, 46px);
   color: var(--color-silver);
   font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: .13em;
+  font-size: 10px;
+  letter-spacing: 0.17em;
+  line-height: 1.6;
 }
 
 .poster-eyebrow span {
@@ -154,37 +100,123 @@
   flex: 0 0 7px;
   border-radius: 50%;
   background: var(--color-warm-white);
-  box-shadow: 0 0 12px rgba(232,229,222,.5);
+  box-shadow: 0 0 12px rgba(232, 229, 222, 0.5);
 }
 
 .poster-typography h1 {
   display: flex;
   flex-direction: column;
+  align-items: center;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(65px, 8.1vw, 116px);
+  font-size: clamp(2rem, 6.2vw, 6rem);
   font-weight: 700;
-  letter-spacing: -.085em;
-  line-height: .87;
+  letter-spacing: -0.075em;
+  line-height: 1.04;
+}
+
+.poster-typography h1 > span {
+  display: block;
+  max-width: 100%;
 }
 
 .poster-outline {
   color: transparent;
   -webkit-text-stroke: 1px var(--color-warm-white);
+  text-stroke: 1px var(--color-warm-white);
 }
 
 .poster-tagline {
-  margin-top: 30px;
-  color: var(--color-warm-white);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .2em;
+  max-width: 650px;
+  margin: clamp(24px, 3vw, 34px) auto 0;
+  color: var(--color-silver);
+  font-family: var(--font-body);
+  font-size: clamp(13px, 1.15vw, 16px);
+  font-weight: 400;
+  letter-spacing: 0.015em;
   line-height: 1.8;
 }
+
+/* Hero actions */
+
+.hero-actions {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.hero-action {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 13px 20px;
+  border: 1px solid rgba(232, 229, 222, 0.4);
+  color: var(--color-warm-white);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    color 250ms ease,
+    background-color 250ms ease,
+    border-color 250ms ease,
+    transform 250ms ease;
+}
+
+.hero-action--primary {
+  border-color: var(--color-warm-white);
+  background: var(--color-warm-white);
+  color: var(--color-graphite);
+}
+
+.hero-action--secondary {
+  background: rgba(21, 23, 25, 0.2);
+}
+
+.hero-action span {
+  font-size: 15px;
+  transition: transform 250ms ease;
+}
+
+.hero-action:hover {
+  transform: translateY(-2px);
+}
+
+.hero-action--primary:hover {
+  border-color: var(--color-stone);
+  background: var(--color-stone);
+}
+
+.hero-action--secondary:hover {
+  border-color: var(--color-warm-white);
+  background: rgba(232, 229, 222, 0.08);
+}
+
+.hero-action:hover span {
+  transform: translate(2px, -2px);
+}
+
+.hero-action:focus-visible {
+  outline: 2px solid var(--color-warm-white);
+  outline-offset: 5px;
+}
+
+/* Existing callouts remain inactive */
 
 .poster-callouts {
   display: none;
 }
+
+/* Legacy metadata styles retained for compatibility with unused components */
 
 .poster-metadata {
   position: relative;
@@ -206,18 +238,18 @@
   display: inline-block;
   margin-bottom: 10px;
   padding: 3px 12px;
-  border: 1px solid rgba(232,229,222,.45);
+  border: 1px solid rgba(232, 229, 222, 0.45);
   color: var(--color-silver);
   font-family: var(--font-mono);
   font-size: 9px;
-  letter-spacing: .15em;
+  letter-spacing: 0.15em;
 }
 
 .poster-identity h2 {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(22px, 3vw, 38px);
-  letter-spacing: -.04em;
+  letter-spacing: -0.04em;
 }
 
 .poster-identity p {
@@ -231,7 +263,7 @@
   text-align: right;
   font-family: var(--font-mono);
   font-size: 9px;
-  letter-spacing: .13em;
+  letter-spacing: 0.13em;
 }
 
 .poster-disciplines > span {
@@ -243,32 +275,47 @@
   color: var(--color-warm-white);
 }
 
+/* Large screens */
+
 @media (min-width: 1500px) {
-  .poster-hero {
-    min-height: min(1100px, calc(100svh - 72px));
+  .poster-stage {
+    min-height: min(950px, calc(100svh - 100px));
   }
 }
 
+/* Tablet and mobile */
+
 @media (max-width: 800px) {
   .poster-hero {
+    min-height: auto;
     padding-top: 24px;
+    padding-bottom: 42px;
   }
 
   .poster-stage {
-    min-height: 1050px;
+    min-height: 780px;
+    padding-top: 100px;
+    padding-bottom: 70px;
   }
 
+
+
   .poster-typography {
-    top: 5%;
-    width: 100%;
+    max-width: 760px;
   }
 
   .poster-typography h1 {
-    font-size: clamp(66px, 14vw, 100px);
+    font-size: clamp(2.3rem, 7.2vw, 4.8rem);
+    letter-spacing: -0.07em;
   }
 
   .poster-eyebrow {
-    margin-bottom: 22px;
+    margin-bottom: 30px;
+    font-size: 9px;
+  }
+
+  .poster-tagline {
+    max-width: 560px;
   }
 
   .poster-metadata {
@@ -282,43 +329,68 @@
   }
 }
 
+/* Small mobile */
+
 @media (max-width: 480px) {
   .poster-hero {
     padding-right: 20px;
     padding-left: 20px;
   }
 
-  .poster-topline > p {
-    font-size: 8px;
-    letter-spacing: .12em;
+  .poster-stage {
+    min-height: 680px;
+    padding-top: 64px;
+    padding-bottom: 48px;
   }
 
-  .poster-stage {
-    min-height: 920px;
+
+
+  .poster-eyebrow {
+    max-width: 100%;
+    gap: 8px;
+    margin-bottom: 26px;
+    font-size: 8px;
+    letter-spacing: 0.1em;
   }
 
   .poster-typography h1 {
-    font-size: clamp(58px, 14vw, 68px);
-    letter-spacing: -.085em;
-    line-height: .9;
+    width: 100%;
+    font-size: clamp(1.35rem, 7vw, 2.15rem);
+    letter-spacing: -0.07em;
+    line-height: 1.16;
   }
 
-  .poster-eyebrow {
-    gap: 9px;
-    font-size: 8px;
-    letter-spacing: .1em;
+  .poster-typography h1 > span {
+    white-space: nowrap;
   }
 
   .poster-tagline {
-    margin-top: 26px;
-    font-size: 10px;
-    letter-spacing: .15em;
+    max-width: 340px;
+    margin-top: 23px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 24px;
+  }
+
+  .hero-action {
+    width: min(100%, 310px);
+    min-height: 46px;
+    padding: 12px 16px;
+    font-size: 9px;
   }
 
   .poster-identity h2 {
     font-size: 25px;
   }
 }
+
+/* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
   .poster-hero *,
@@ -329,235 +401,74 @@
     transition: none !important;
   }
 }
-.poster-wordmark {
-  display: block;
+/* Personal greeting */
+
+.poster-greeting {
+  width: 100%;
+  max-width: 1000px;
+  text-align: center;
+}
+
+.poster-greeting__eyebrow {
+  margin: 0 0 30px;
+  color: var(--color-silver);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.17em;
+  line-height: 1.7;
+}
+
+.poster-greeting h1 {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(25px, 3vw, 38px);
+  font-size: clamp(3.2rem, 8vw, 7.5rem);
   font-weight: 700;
-  letter-spacing: -.065em;
-  line-height: 1;
+  letter-spacing: -0.075em;
+  line-height: 1.02;
 }
 
-.poster-stage {
-  margin-top: 0;
+.poster-greeting h1 span:last-child {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-warm-white);
+  text-stroke: 1px var(--color-warm-white);
 }
 
-/* Hero composition positioning — header remains untouched */
-.poster-stage {
-  margin-top: clamp(100px, 13vh, 145px);
+.poster-greeting__role {
+  margin: 30px 0 0;
+  color: var(--color-silver);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
 }
 
 @media (max-width: 800px) {
-  .poster-stage {
-    margin-top: 75px;
+  .poster-greeting__eyebrow {
+    font-size: 9px;
+  }
+
+  .poster-greeting h1 {
+    font-size: clamp(2.8rem, 10vw, 5.5rem);
   }
 }
 
 @media (max-width: 480px) {
-  .poster-stage {
-    margin-top: 55px;
-  }
-}
-
-
-/* Refined hero vertical positioning */
-@media (min-width: 801px) {
-  .poster-stage {
-    margin-top: clamp(180px, 20vh, 220px);
-  }
-}
-
-@media (max-width: 800px) {
-  .poster-stage {
-    margin-top: 90px;
-  }
-}
-
-@media (max-width: 480px) {
-  .poster-stage {
-    margin-top: 65px;
-  }
-}
-
-
-
-
-
-
-/* Hero composition — extended top spacing */
-@media (min-width: 801px) {
-  .poster-stage {
-    margin-top: clamp(560px, 63vh, 700px);
-  }
-}
-
-@media (max-width: 800px) {
-  .poster-stage {
-    margin-top: 190px;
-  }
-}
-
-@media (max-width: 480px) {
-  .poster-stage {
-    margin-top: 135px;
-  }
-}
-
-/* Hero composition — extended top spacing */
-@media (min-width: 801px) {
-  .poster-stage {
-    margin-top: clamp(560px, 63vh, 700px);
-  }
-}
-
-@media (max-width: 800px) {
-  .poster-stage {
-    margin-top: 190px;
-  }
-}
-
-@media (max-width: 480px) {
-  .poster-stage {
-    margin-top: 135px;
-  }
-}
-
-/* Hero composition — extended top spacing */
-@media (min-width: 801px) {
-  .poster-stage {
-    margin-top: clamp(560px, 63vh, 700px);
-  }
-}
-
-@media (max-width: 800px) {
-  .poster-stage {
-    margin-top: 190px;
-  }
-}
-
-@media (max-width: 480px) {
-  .poster-stage {
-    margin-top: 135px;
-  }
-}
-
-
-
-
-
-/* Hero composition — extended top spacing */
-@media (min-width: 801px) {
-  .poster-stage {
-    margin-top: clamp(480px, 55vh, 620px);
-  }
-}
-
-@media (max-width: 800px) {
-  .poster-stage {
-    margin-top: 190px;
-  }
-}
-
-@media (max-width: 480px) {
-  .poster-stage {
-    margin-top: 135px;
-  }
-}
-
-
-
-
-
-/* Hero composition vertical adjustment */
-.poster-stage {
-  transform: translateY(100px) !important;
-}
-
-
-/* Final hero composition positioning */
-.poster-stage {
-  margin-top: 12px !important;
-  transform: none !important;
-}
-
-.poster-network {
-  z-index: 2;
-}
-
-.poster-portrait {
-  z-index: 1;
-}
-
-.poster-typography {
-  z-index: 3;
-}
-
-@media (max-width: 800px) {
-  .poster-stage {
-    margin-top: 12px !important;
-  }
-}
-
-/* Restore portrait and typography composition */
-.poster-stage {
-  margin-top: clamp(480px, 55vh, 620px) !important;
-  transform: translateY(100px) !important;
-}
-
-/* Globe remains independently positioned in the hero */
-.poster-network {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.poster-network__canvas {
-  position: absolute;
-  inset: 0;
-  transform: translateY(-90px);
-  pointer-events: auto;
-}
-
-@media (max-width: 800px) {
-  .poster-stage {
-    margin-top: 190px !important;
-    transform: none !important;
+  .poster-greeting__eyebrow {
+    max-width: 300px;
+    margin-right: auto;
+    margin-left: auto;
+    font-size: 8px;
+    letter-spacing: 0.1em;
   }
 
-  .poster-network__canvas {
-    transform: translateY(-45px);
+  .poster-greeting h1 {
+    font-size: clamp(2.5rem, 11vw, 3.6rem);
   }
-}
 
-@media (max-width: 480px) {
-  .poster-stage {
-    margin-top: 135px !important;
+  .poster-greeting__role {
+    margin-top: 22px;
+    font-size: 9px;
   }
-}
-
-/* FINAL HERO LAYER ORDER */
-.poster-network {
-  z-index: 0 !important;
-}
-
-.poster-network__canvas {
-  z-index: 0;
-}
-
-.poster-stage {
-  position: relative;
-  z-index: 1;
-}
-
-.poster-portrait {
-  z-index: 1 !important;
-}
-
-.poster-typography {
-  z-index: 3 !important;
-}
-
-.poster-callouts {
-  z-index: 4;
 }

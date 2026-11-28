@@ -1,4 +1,4 @@
-﻿/* Header entrance */
+/* Header entrance */
 .site-header {
   position: relative;
   isolation: isolate;
@@ -43,7 +43,6 @@
 
 /* Desktop navigation */
 .site-navigation {
-  display: flex;
   align-items: center;
   gap: clamp(1.1rem, 2.5vw, 2.25rem);
 }

@@ -1,5 +1,4 @@
-import HeroTypography from "./HeroTypography";
-import HeroPortrait from "./HeroPortrait";
+import HeroGreeting from "./HeroGreeting";
 import HeroNetwork from "./HeroNetwork";
 import HeroCallouts from "./HeroCallouts";
 import "./hero.css";
@@ -11,8 +10,10 @@ export default function HeroSection() {
       <HeroNetwork />
 
       <div className="poster-stage">
-        <HeroPortrait />
-        <HeroTypography />
+        <div className="poster-content">
+          <HeroGreeting />
+        </div>
+
         <HeroCallouts />
       </div>
     </section>

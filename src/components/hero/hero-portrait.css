@@ -1,10 +1,4 @@
-﻿.poster-portrait {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: calc(50% + clamp(35px, 4vw, 70px));
-  width: min(86%, 960px);
-  height: 115%;
+.poster-portrait {
   overflow: visible;
   background: transparent;
   isolation: auto;
@@ -66,13 +60,6 @@
 }
 
 @media (max-width: 800px) {
-  .poster-portrait {
-    top: 26%;
-    left: 50%;
-    width: 100%;
-    height: 72%;
-  }
-
   .poster-portrait__image {
     opacity: .68;
   }
@@ -80,14 +67,5 @@
   .poster-portrait::after {
     background-size: auto, 6px 6px;
     opacity: .14;
-  }
-}
-
-@media (max-width: 480px) {
-  .poster-portrait {
-    top: 28%;
-    left: 50%;
-    width: 110%;
-    transform: translateX(-50%);
   }
 }

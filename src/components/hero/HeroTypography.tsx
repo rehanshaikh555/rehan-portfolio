@@ -1,11 +1,12 @@
-﻿"use client";
+"use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { siteConfig } from "@/data/site-config";
 
 const revealVariants = {
   hidden: {
     opacity: 0,
-    y: 45,
+    y: 38,
   },
   visible: {
     opacity: 1,
@@ -24,17 +25,13 @@ export default function HeroTypography() {
     <motion.div
       className="poster-typography"
       initial={shouldReduceMotion ? false : "hidden"}
-      whileInView="visible"
-      viewport={{
-        once: true,
-        amount: 0.25,
-      }}
+      animate="visible"
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: 0.22,
-            delayChildren: 0.1,
+            staggerChildren: 0.2,
+            delayChildren: 0.15,
           },
         },
       }}
@@ -43,29 +40,27 @@ export default function HeroTypography() {
         className="poster-eyebrow"
         variants={revealVariants}
       >
-        <span /> INDEPENDENT RESEARCHER & DEVELOPER
+        <span aria-hidden="true" />
+        {siteConfig.hero.eyebrow}
       </motion.p>
 
       <h1>
-        <motion.span variants={revealVariants}>THINK.</motion.span>
-        <motion.span variants={revealVariants}>BUILD.</motion.span>
-        <motion.span
-          className="poster-outline"
-          variants={revealVariants}
-        >
-          SECURE.
-        </motion.span>
+        {siteConfig.hero.headlineLines.map((line, index) => (
+          <motion.span
+            key={line}
+            className={index === 2 ? "poster-outline" : undefined}
+            variants={revealVariants}
+          >
+            {line}
+          </motion.span>
+        ))}
       </h1>
 
       <motion.p
         className="poster-tagline"
         variants={revealVariants}
       >
-        ENGINEERING SYSTEMS
-        <br />
-        FOR A MORE SECURE
-        <br />
-        DIGITAL WORLD.
+        {siteConfig.hero.description}
       </motion.p>
     </motion.div>
   );

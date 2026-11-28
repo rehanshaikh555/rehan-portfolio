@@ -1,12 +1,15 @@
-﻿export default function HeroActions() {
+export default function HeroActions() {
   return (
-    <div className="hero-actions">
+    <nav className="hero-actions" aria-label="Explore portfolio">
       <a className="hero-action hero-action--primary" href="#projects">
-        Explore selected work <span aria-hidden="true">↗</span>
+        Explore selected work
+        <span aria-hidden="true">↗</span>
       </a>
-      <a className="hero-action hero-action--secondary" href="mailto:wrehan2344@gmail.com">
-        Get in touch <span aria-hidden="true">↗</span>
+
+      <a className="hero-action hero-action--secondary" href="#intro">
+        Discover my approach
+        <span aria-hidden="true">↗</span>
       </a>
-    </div>
+    </nav>
   );
 }

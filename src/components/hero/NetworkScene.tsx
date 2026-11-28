@@ -1,21 +1,88 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
 type GlobeMode = "continuous" | "interactive";
 
 function NetworkSphere({ mode }: { mode: GlobeMode }) {
-  const groupRef = useRef<THREE.Group>(null);
+  const tiltRef = useRef<THREE.Group>(null);
+  const rotationRef = useRef<THREE.Group>(null);
+
   const pointer = useRef({ x: 0, y: 0 });
-  const target = useRef({ x: 0, y: 0 });
-  const [hovered, setHovered] = useState(false);
+  const scrollVelocity = useRef(0);
+
+  const { gl } = useThree();
+
+  useEffect(() => {
+    const hero = gl.domElement.closest(".poster-hero");
+
+    if (!hero) return;
+
+    let previousScrollY = window.scrollY;
+
+    const handlePointerMove = (event: PointerEvent) => {
+      const rect = hero.getBoundingClientRect();
+
+      if (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      ) {
+        pointer.current.x = 0;
+        pointer.current.y = 0;
+        return;
+      }
+
+      pointer.current.x =
+        ((event.clientX - rect.left) / rect.width) * 2 - 1;
+
+      pointer.current.y =
+        -(((event.clientY - rect.top) / rect.height) * 2 - 1);
+    };
+
+    const handlePointerLeave = () => {
+      pointer.current.x = 0;
+      pointer.current.y = 0;
+    };
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const deltaY = currentScrollY - previousScrollY;
+
+      previousScrollY = currentScrollY;
+
+      const rect = hero.getBoundingClientRect();
+      const heroVisible = rect.bottom > 0 && rect.top < window.innerHeight;
+
+      if (heroVisible) {
+        scrollVelocity.current = THREE.MathUtils.clamp(
+          deltaY * 0.004,
+          -1.2,
+          1.2
+        );
+      }
+    };
+
+    window.addEventListener("pointermove", handlePointerMove, {
+      passive: true,
+    });
+    window.addEventListener("pointerleave", handlePointerLeave);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerleave", handlePointerLeave);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [gl]);
 
   const network = useMemo(() => {
     const positions: number[] = [];
     const count = 190;
-    const radius = 2.15;
+    const radius = 2.70;
     const points: THREE.Vector3[] = [];
 
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -52,10 +119,7 @@ function NetworkSphere({ mode }: { mode: GlobeMode }) {
           const dx = Math.abs(points[i].x - points[item.index].x);
           const dy = Math.abs(points[i].y - points[item.index].y);
 
-          // Exclude almost-vertical connections from the visible network.
-          if (dx < 0.14 && dy > 0.12) {
-            continue;
-          }
+          if (dx < 0.14 && dy > 0.12) continue;
 
           edges.push(
             points[i].x, points[i].y, points[i].z,
@@ -83,88 +147,86 @@ function NetworkSphere({ mode }: { mode: GlobeMode }) {
   }, []);
 
   useFrame((_, delta) => {
-    if (!groupRef.current) return;
+    if (rotationRef.current && mode === "continuous") {
+      rotationRef.current.rotation.y +=
+        delta * (0.14 + scrollVelocity.current);
+    }
 
-    const active = mode === "continuous" || hovered;
-
-    target.current.x = active ? pointer.current.y * 0.32 : 0;
-    target.current.y = active ? pointer.current.x * 0.42 : 0;
-
-    groupRef.current.rotation.x = THREE.MathUtils.damp(
-      groupRef.current.rotation.x,
-      target.current.x,
+    scrollVelocity.current = THREE.MathUtils.damp(
+      scrollVelocity.current,
+      0,
       3,
       delta
     );
 
-    groupRef.current.rotation.y = THREE.MathUtils.damp(
-      groupRef.current.rotation.y,
-      target.current.y +
-        (mode === "continuous" ? 0 : 0),
-      3,
-      delta
-    );
+    if (tiltRef.current) {
+      const targetX = pointer.current.y * 0.38;
+      const targetY = pointer.current.x * 0.45;
 
-    if (mode === "continuous") {
-      groupRef.current.rotation.y += delta * 0.10;
+      tiltRef.current.rotation.x = THREE.MathUtils.damp(
+        tiltRef.current.rotation.x,
+        targetX,
+        4.5,
+        delta
+      );
+
+      tiltRef.current.rotation.y = THREE.MathUtils.damp(
+        tiltRef.current.rotation.y,
+        targetY,
+        4.5,
+        delta
+      );
     }
   });
 
   return (
-    <group position={[0, 0, 0]}
-      ref={groupRef}
-      onPointerMove={(event) => {
-        pointer.current.x = event.pointer.x;
-        pointer.current.y = event.pointer.y;
-        setHovered(true);
-      }}
-      onPointerOver={() => setHovered(true)}
-      onPointerOut={() => setHovered(false)}
-    >
-      <mesh>
-        <sphereGeometry args={[2.18, 40, 40]} />
-        <meshBasicMaterial
-          transparent
-          opacity={0}
-          depthWrite={false}
-        />
-      </mesh>
+    <group ref={tiltRef}>
+      <group ref={rotationRef}>
+        <mesh>
+          <sphereGeometry args={[2.73, 40, 40]} />
+          <meshBasicMaterial
+            transparent
+            opacity={0}
+            depthWrite={false}
+          />
+        </mesh>
 
-      <points geometry={network.pointGeometry}>
-        <pointsMaterial
-          color="#E8E5DE"
-          size={0.026}
-          transparent
-          opacity={0.88}
-          sizeAttenuation
-        />
-      </points>
+        <points geometry={network.pointGeometry}>
+          <pointsMaterial
+            color="#E8E5DE"
+            size={0.026}
+            transparent
+            opacity={0.88}
+            sizeAttenuation
+          />
+        </points>
 
-      <lineSegments geometry={network.lineGeometry}>
-        <lineBasicMaterial
-          color="#A4A6A5"
-          transparent
-          opacity={0.27}
-        />
-      </lineSegments>
+        <lineSegments geometry={network.lineGeometry}>
+          <lineBasicMaterial
+            color="#A4A6A5"
+            transparent
+            opacity={0.27}
+          />
+        </lineSegments>
 
-
-      <mesh>
-        <sphereGeometry args={[2.12, 32, 32]} />
-        <meshBasicMaterial
-          color="#777B7C"
-          wireframe
-          transparent
-          opacity={0.045}
-        />
-      </mesh>    </group>
+        <mesh>
+          <sphereGeometry args={[2.67, 32, 32]} />
+          <meshBasicMaterial
+            color="#777B7C"
+            wireframe
+            transparent
+            opacity={0.045}
+          />
+        </mesh>
+      </group>
+    </group>
   );
 }
 
 export default function NetworkScene({ mode }: { mode: GlobeMode }) {
   return (
     <Canvas
-      camera={{ position: [0, 0, 6.0], fov: 42 }}
+      camera={{ position: [0, 0, 7.4], fov: 42 }}
       dpr={[1, 1.5]}
       gl={{ alpha: true, antialias: true }}
       frameloop="always"
@@ -173,14 +235,5 @@ export default function NetworkScene({ mode }: { mode: GlobeMode }) {
     </Canvas>
   );
 }
-
-
-
-
-
-
-
-
-
 
 

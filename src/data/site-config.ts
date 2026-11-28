@@ -16,6 +16,11 @@ export const siteConfig = {
 
   hero: {
     headline: "UNDERSTAND THE SYSTEM. CHALLENGE ITS LIMITS. ENGINEER WHAT'S NEXT.",
+    headlineLines: [
+      "UNDERSTAND THE SYSTEM.",
+      "CHALLENGE ITS LIMITS.",
+      "ENGINEER WHAT'S NEXT.",
+    ],
     eyebrow: "CYBERSECURITY ENGINEERING / INDEPENDENT RESEARCH",
     description:
       "I investigate security challenges, engineer practical software solutions and explore the systems shaping a more secure digital future.",
