@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { siteConfig } from "@/data/site-config";
 
 export default function HomeClosing() {
@@ -13,7 +13,7 @@ export default function HomeClosing() {
         </h2>
         <p className="home-closing__description">
           Interested in research, technical collaboration or building
-          something meaningful? Let's connect.
+          something meaningful? Let&apos;s connect.
         </p>
 
         <div className="home-closing__actions">

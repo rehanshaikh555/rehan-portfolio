@@ -1,11 +1,12 @@
-﻿export const contactProfile = {
-  eyebrow: "OPEN FOR CONVERSATION",
-  title: "Have something meaningful to build?",
+export const contactProfile = {
+  eyebrow: "CONTACT / OPEN TO MEANINGFUL WORK",
+  title: "Let's start with a good question.",
   description:
-    "I’m interested in thoughtful conversations, research collaborations, cybersecurity initiatives and opportunities to build useful technology.",
+    "Whether it's a cybersecurity challenge, a technical research idea or a system worth building, I'm open to meaningful conversations and relevant opportunities.",
   email: "wrehan2344@gmail.com",
   location: "Navi Mumbai, Maharashtra, India",
-  availability: "Open to relevant opportunities and collaborations",
+  availability:
+    "Open to relevant technical opportunities, research discussions and collaborative initiatives.",
   socials: [
     {
       label: "LinkedIn",

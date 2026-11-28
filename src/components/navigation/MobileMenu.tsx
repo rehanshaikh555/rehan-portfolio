@@ -1,11 +1,10 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { navigationItems } from "@/data/navigation";
 import NavigationLink from "./NavigationLink";
-import ResumeLink from "@/components/resume/ResumeLink";
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -60,17 +59,12 @@ export default function MobileMenu() {
               />
             ))}
 
-            <ResumeLink
-              label="Download résumé"
-              className="mt-2 border-t border-[var(--color-border)] pt-5 text-sm font-medium text-[var(--color-warm-white)]"
-            />
-
             <Link
               href="/contact"
               onClick={closeMenu}
               className="py-3 text-sm font-medium text-[var(--color-warm-white)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-warm-white)]"
             >
-              Let's connect ↗
+              LET&apos;S CONNECT ↗
             </Link>
           </div>
         </nav>

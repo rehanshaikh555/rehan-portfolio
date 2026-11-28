@@ -6,12 +6,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} | Portfolio`,
+    default: `${siteConfig.name} | Cybersecurity Engineer`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   openGraph: {
-    title: `${siteConfig.name} | Portfolio`,
+    title: `${siteConfig.name} | Cybersecurity Engineer`,
     description: siteConfig.description,
     type: "website",
   },

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef } from "react";
 
@@ -26,7 +26,6 @@ export default function NetworkExperiment() {
 
     let width = 0;
     let height = 0;
-    let frame = 0;
     let animationId = 0;
     let pointerX = -1000;
     let pointerY = -1000;
@@ -113,7 +112,6 @@ export default function NetworkExperiment() {
 
     const animate = () => {
       draw();
-      frame += 1;
       animationId = window.requestAnimationFrame(animate);
     };
 

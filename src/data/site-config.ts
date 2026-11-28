@@ -1,13 +1,12 @@
-﻿export const siteConfig = {
+export const siteConfig = {
   name: "Rehan Shaikh",
-  title: "Cybersecurity Researcher | Software Developer | Technical Founder",
+  title: "Cybersecurity Engineer | Software Engineering | Independent Research",
   description:
-    "The personal portfolio of Rehan Shaikh, featuring cybersecurity research, software engineering and technical experiments.",
+    "The portfolio of Rehan Shaikh, focused on cybersecurity engineering, software development, independent research and technical experimentation.",
   location: "Navi Mumbai, Maharashtra, India",
 
   contact: {
     email: "wrehan2344@gmail.com",
-    phone: "+91 8779559042",
   },
 
   social: {
@@ -16,9 +15,9 @@
   },
 
   hero: {
-    headline: "THINK. BUILD. SECURE.",
-    eyebrow: "INDEPENDENT RESEARCHER & DEVELOPER",
+    headline: "UNDERSTAND THE SYSTEM. CHALLENGE ITS LIMITS. ENGINEER WHAT'S NEXT.",
+    eyebrow: "CYBERSECURITY ENGINEERING / INDEPENDENT RESEARCH",
     description:
-      "Exploring the intersection of cybersecurity, software engineering and intelligent systems.",
+      "I investigate security challenges, engineer practical software solutions and explore the systems shaping a more secure digital future.",
   },
 } as const;

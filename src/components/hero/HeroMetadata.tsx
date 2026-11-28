@@ -29,7 +29,7 @@ export default function HeroMetadata() {
               ease: [0.22, 1, 0.36, 1],
             }}
           >
-            HELLO, I'M
+            HELLO, I&apos;M
           </motion.p>
         </div>
 

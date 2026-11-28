@@ -1,7 +1,5 @@
-﻿export const navigationItems = [
-  { label: "About", href: "/about" },
-  { label: "Projects", href: "/projects" },
-  { label: "Research", href: "/research" },
-  { label: "Experiments", href: "/experiments" },
-  { label: "Contact", href: "/contact" },
+export const navigationItems = [
+  { label: "PROJECTS", href: "/projects" },
+  { label: "RESEARCH", href: "/research" },
+  { label: "ABOUT", href: "/about" },
 ] as const;
