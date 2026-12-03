@@ -1,4 +1,14 @@
-﻿const capabilityGroups = [
+"use client";
+
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { useMotionPreferences } from "@/components/animations/MotionProvider";
+import {
+  textContainerVariants,
+  textRevealVariants,
+} from "@/components/animations/text-motion";
+
+const capabilityGroups = [
   {
     number: "01",
     title: "SECURITY & RESEARCH",
@@ -35,38 +45,77 @@
 ];
 
 export default function CapabilitiesSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.15 });
+  const { reducedMotion, preferencesReady } = useMotionPreferences();
+  const canAnimate = preferencesReady && !reducedMotion;
+
   return (
-    <section id="capabilities" className="home-capabilities section-spacing">
-      <div className="container-main">
-        <div className="home-section-heading">
-          <div>
-            <p className="home-kicker">04 / TECHNICAL PRACTICE</p>
-            <h2 className="home-heading">
+    <section
+      ref={sectionRef}
+      id="capabilities"
+      className="home-capabilities section-spacing"
+    >
+      <motion.div
+        className="container-main"
+        initial={false}
+        animate={!canAnimate || isInView ? "visible" : "hidden"}
+        variants={textContainerVariants}
+      >
+        <motion.div
+          className="home-section-heading"
+          variants={textContainerVariants}
+        >
+          <motion.div variants={textContainerVariants}>
+            <motion.p className="home-kicker" variants={textRevealVariants}>
+              04 / TECHNICAL PRACTICE
+            </motion.p>
+
+            <motion.h2 className="home-heading" variants={textRevealVariants}>
               Areas of
               <br />
               <span>exploration.</span>
-            </h2>
-          </div>
-          <p className="home-section-note">
+            </motion.h2>
+          </motion.div>
+
+          <motion.p className="home-section-note" variants={textRevealVariants}>
             A developing skill set shaped by independent building, academic
             exploration and hands-on technical work.
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
-        <div className="home-capabilities__grid">
+        <motion.div
+          className="home-capabilities__grid"
+          variants={textContainerVariants}
+        >
           {capabilityGroups.map((group) => (
-            <article className="home-capability" key={group.number}>
-              <span className="home-capability__number">{group.number}</span>
-              <h3>{group.title}</h3>
-              <ul>
+            <motion.article
+              className="home-capability"
+              key={group.number}
+              variants={textContainerVariants}
+            >
+              <motion.span
+                className="home-capability__number"
+                variants={textRevealVariants}
+              >
+                {group.number}
+              </motion.span>
+
+              <motion.h3 variants={textRevealVariants}>
+                {group.title}
+              </motion.h3>
+
+              <motion.ul variants={textContainerVariants}>
                 {group.items.map((item) => (
-                  <li key={item}>{item}</li>
+                  <motion.li key={item} variants={textRevealVariants}>
+                    {item}
+                  </motion.li>
                 ))}
-              </ul>
-            </article>
+              </motion.ul>
+            </motion.article>
           ))}
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

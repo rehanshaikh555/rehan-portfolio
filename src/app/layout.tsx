@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Navbar from "@/components/navigation/Navbar";
+import MotionProvider from "@/components/animations/MotionProvider";
 import { siteConfig } from "@/data/site-config";
 import "./globals.css";
 
@@ -25,8 +26,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
       <body className="min-h-screen">
-        <Navbar />
-        <main>{children}</main>
+        <MotionProvider>
+          <Navbar />
+          <main>{children}</main>
+        </MotionProvider>
       </body>
     </html>
   );

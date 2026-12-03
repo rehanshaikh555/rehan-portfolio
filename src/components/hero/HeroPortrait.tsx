@@ -1,31 +1,51 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import { useMotionPreferences } from "@/components/animations/MotionProvider";
+import { motionConfig } from "@/components/animations/motion-config";
 import "./portrait-reveal.css";
 
+const portraitVariants = {
+  hidden: {
+    opacity: 0,
+    y: 28,
+    scale: 1.02,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: motionConfig.duration.cinematic,
+      ease: motionConfig.ease.standard,
+    },
+  },
+};
+
 export default function HeroPortrait() {
-  const shouldReduceMotion = useReducedMotion();
+  const portraitRef = useRef<HTMLDivElement>(null);
+
+  const isInView = useInView(portraitRef, {
+    once: true,
+    amount: 0.15,
+  });
+
+  const { reducedMotion, preferencesReady } = useMotionPreferences();
+  const canAnimate = preferencesReady && !reducedMotion;
 
   return (
-    <div className="poster-portrait" aria-label="Portrait of Rehan Shaikh">
+    <div
+      ref={portraitRef}
+      className="poster-portrait"
+      aria-label="Portrait of Rehan Shaikh"
+    >
       <motion.div
         className="poster-portrait__reveal"
-        initial={
-          shouldReduceMotion
-            ? false
-            : { opacity: 0, y: 36, scale: 1.035 }
-        }
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={
-          shouldReduceMotion
-            ? { duration: 0 }
-            : {
-                duration: 1.5,
-                delay: 0.25,
-                ease: [0.22, 1, 0.36, 1],
-              }
-        }
+        initial={false}
+        animate={!canAnimate || isInView ? "visible" : "hidden"}
+        variants={portraitVariants}
       >
         <Image
           src="/images/portrait/rehan-cutout.png"

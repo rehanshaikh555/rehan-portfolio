@@ -1,4 +1,4 @@
-﻿.home-kicker {
+.home-kicker {
   margin: 0 0 22px;
   color: var(--color-silver);
   font-family: var(--font-mono);
@@ -447,5 +447,51 @@
   .home-closing__email {
     margin-top: 60px;
     font-size: 10px;
+  }
+}
+
+/* Stage 2 - Introduction transition */
+.home-intro {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    180deg,
+    rgba(48, 52, 54, 0.22) 0%,
+    rgba(21, 23, 25, 0.96) 220px,
+    var(--color-graphite) 100%
+  );
+}
+
+.home-intro::before {
+  position: absolute;
+  top: 0;
+  right: max(var(--page-padding), calc((100% - var(--container-width)) / 2));
+  left: max(var(--page-padding), calc((100% - var(--container-width)) / 2));
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-border) 18%,
+    var(--color-border) 82%,
+    transparent
+  );
+  content: "";
+  pointer-events: none;
+}
+
+@media (max-width: 800px) {
+  .home-intro {
+    background: linear-gradient(
+      180deg,
+      rgba(48, 52, 54, 0.18) 0%,
+      var(--color-graphite) 180px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-intro .home-intro__grid,
+  .home-intro .home-intro__grid > * {
+    transform: none !important;
   }
 }

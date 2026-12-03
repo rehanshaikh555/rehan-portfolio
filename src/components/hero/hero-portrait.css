@@ -1,21 +1,22 @@
 .poster-portrait {
+  position: relative;
   overflow: visible;
   background: transparent;
-  isolation: auto;
+  isolation: isolate;
   -webkit-mask-image: radial-gradient(
-    ellipse 67% 69% at 53% 39%,
-    #000 20%,
-    rgba(0,0,0,.88) 43%,
-    rgba(0,0,0,.48) 65%,
-    rgba(0,0,0,.12) 82%,
+    ellipse 72% 73% at 53% 42%,
+    #000 22%,
+    rgba(0, 0, 0, 0.9) 45%,
+    rgba(0, 0, 0, 0.52) 68%,
+    rgba(0, 0, 0, 0.12) 85%,
     transparent 100%
   );
   mask-image: radial-gradient(
-    ellipse 67% 69% at 53% 39%,
-    #000 20%,
-    rgba(0,0,0,.88) 43%,
-    rgba(0,0,0,.48) 65%,
-    rgba(0,0,0,.12) 82%,
+    ellipse 72% 73% at 53% 42%,
+    #000 22%,
+    rgba(0, 0, 0, 0.9) 45%,
+    rgba(0, 0, 0, 0.52) 68%,
+    rgba(0, 0, 0, 0.12) 85%,
     transparent 100%
   );
 }
@@ -23,8 +24,8 @@
 .poster-portrait__image {
   object-fit: contain;
   object-position: center bottom;
-  opacity: .72;
-  filter: grayscale(100%) brightness(.88) contrast(1.02);
+  opacity: 0.78;
+  filter: grayscale(100%) brightness(0.94) contrast(1.06);
 }
 
 .poster-portrait__shade {
@@ -37,23 +38,23 @@
   inset: 0;
   background:
     radial-gradient(
-      ellipse at 50% 40%,
-      transparent 25%,
-      rgba(21,23,25,.12) 60%,
-      rgba(21,23,25,.8) 100%
+      ellipse at 50% 42%,
+      transparent 26%,
+      rgba(21, 23, 25, 0.12) 62%,
+      rgba(21, 23, 25, 0.68) 100%
     ),
     radial-gradient(
-      rgba(232,229,222,.8) .8px,
+      rgba(232, 229, 222, 0.65) 0.7px,
       transparent 1px
     );
   background-size: auto, 7px 7px;
-  opacity: .20;
+  opacity: 0.16;
   mix-blend-mode: screen;
   mask-image: radial-gradient(
-    ellipse at 62% 48%,
-    black 0%,
-    rgba(0,0,0,.75) 38%,
-    transparent 76%
+    ellipse at 58% 47%,
+    #000 0%,
+    rgba(0, 0, 0, 0.72) 40%,
+    transparent 78%
   );
   content: "";
   pointer-events: none;
@@ -61,11 +62,18 @@
 
 @media (max-width: 800px) {
   .poster-portrait__image {
-    opacity: .68;
+    opacity: 0.76;
   }
 
   .poster-portrait::after {
     background-size: auto, 6px 6px;
-    opacity: .14;
+    opacity: 0.13;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-portrait,
+  .poster-portrait::after {
+    scroll-behavior: auto;
   }
 }

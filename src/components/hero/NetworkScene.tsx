@@ -3,10 +3,21 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { useMotionPreferences } from "@/components/animations/MotionProvider";
 
 type GlobeMode = "continuous" | "interactive";
 
-function NetworkSphere({ mode }: { mode: GlobeMode }) {
+type NetworkSphereProps = {
+  mode: GlobeMode;
+  reducedMotion: boolean;
+  finePointer: boolean;
+};
+
+function NetworkSphere({
+  mode,
+  reducedMotion,
+  finePointer,
+}: NetworkSphereProps) {
   const tiltRef = useRef<THREE.Group>(null);
   const rotationRef = useRef<THREE.Group>(null);
 
@@ -16,6 +27,12 @@ function NetworkSphere({ mode }: { mode: GlobeMode }) {
   const { gl } = useThree();
 
   useEffect(() => {
+    pointer.current.x = 0;
+    pointer.current.y = 0;
+    scrollVelocity.current = 0;
+
+    if (reducedMotion) return;
+
     const hero = gl.domElement.closest(".poster-hero");
 
     if (!hero) return;
@@ -59,25 +76,31 @@ function NetworkSphere({ mode }: { mode: GlobeMode }) {
 
       if (heroVisible) {
         scrollVelocity.current = THREE.MathUtils.clamp(
-          deltaY * 0.004,
-          -1.2,
-          1.2
+          deltaY * 0.0012,
+          -0.10,
+          0.28
         );
       }
     };
 
-    window.addEventListener("pointermove", handlePointerMove, {
-      passive: true,
-    });
-    window.addEventListener("pointerleave", handlePointerLeave);
+    if (finePointer) {
+      window.addEventListener("pointermove", handlePointerMove, {
+        passive: true,
+      });
+      window.addEventListener("pointerleave", handlePointerLeave);
+    }
+
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
-      window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("pointerleave", handlePointerLeave);
+      if (finePointer) {
+        window.removeEventListener("pointermove", handlePointerMove);
+        window.removeEventListener("pointerleave", handlePointerLeave);
+      }
+
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [gl]);
+  }, [gl, reducedMotion, finePointer]);
 
   const network = useMemo(() => {
     const positions: number[] = [];
@@ -122,7 +145,9 @@ function NetworkSphere({ mode }: { mode: GlobeMode }) {
           if (dx < 0.14 && dy > 0.12) continue;
 
           edges.push(
-            points[i].x, points[i].y, points[i].z,
+            points[i].x,
+            points[i].y,
+            points[i].z,
             points[item.index].x,
             points[item.index].y,
             points[item.index].z
@@ -132,12 +157,14 @@ function NetworkSphere({ mode }: { mode: GlobeMode }) {
     }
 
     const pointGeometry = new THREE.BufferGeometry();
+
     pointGeometry.setAttribute(
       "position",
       new THREE.Float32BufferAttribute(positions, 3)
     );
 
     const lineGeometry = new THREE.BufferGeometry();
+
     lineGeometry.setAttribute(
       "position",
       new THREE.Float32BufferAttribute(edges, 3)
@@ -147,9 +174,16 @@ function NetworkSphere({ mode }: { mode: GlobeMode }) {
   }, []);
 
   useFrame((_, delta) => {
+    if (reducedMotion) return;
+
     if (rotationRef.current && mode === "continuous") {
-      rotationRef.current.rotation.y +=
-        delta * (0.14 + scrollVelocity.current);
+      const rotationSpeed = THREE.MathUtils.clamp(
+        0.14 + scrollVelocity.current,
+        0.04,
+        0.42
+      );
+
+      rotationRef.current.rotation.y += delta * rotationSpeed;
     }
 
     scrollVelocity.current = THREE.MathUtils.damp(
@@ -160,8 +194,8 @@ function NetworkSphere({ mode }: { mode: GlobeMode }) {
     );
 
     if (tiltRef.current) {
-      const targetX = pointer.current.y * 0.38;
-      const targetY = pointer.current.x * 0.45;
+      const targetX = finePointer ? pointer.current.y * 0.22 : 0;
+      const targetY = finePointer ? pointer.current.x * 0.28 : 0;
 
       tiltRef.current.rotation.x = THREE.MathUtils.damp(
         tiltRef.current.rotation.x,
@@ -224,16 +258,20 @@ function NetworkSphere({ mode }: { mode: GlobeMode }) {
 }
 
 export default function NetworkScene({ mode }: { mode: GlobeMode }) {
+  const { reducedMotion, finePointer } = useMotionPreferences();
+
   return (
     <Canvas
       camera={{ position: [0, 0, 7.4], fov: 42 }}
       dpr={[1, 1.5]}
       gl={{ alpha: true, antialias: true }}
-      frameloop="always"
+      frameloop={reducedMotion ? "demand" : "always"}
     >
-      <NetworkSphere mode={mode} />
+      <NetworkSphere
+        mode={mode}
+        reducedMotion={reducedMotion}
+        finePointer={finePointer}
+      />
     </Canvas>
   );
 }
-
-

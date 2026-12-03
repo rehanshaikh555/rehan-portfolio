@@ -1,64 +1,56 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 import { siteConfig } from "@/data/site-config";
-
-const revealVariants = {
-  hidden: {
-    opacity: 0,
-    y: 38,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.9,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  },
-};
+import { useMotionPreferences } from "@/components/animations/MotionProvider";
+import {
+  textContainerVariants,
+  textRevealVariants,
+} from "@/components/animations/text-motion";
 
 export default function HeroTypography() {
-  const shouldReduceMotion = useReducedMotion();
+  const typographyRef = useRef<HTMLDivElement>(null);
+
+  const isInView = useInView(typographyRef, {
+    once: true,
+    amount: 0.2,
+  });
+
+  const { reducedMotion, preferencesReady } = useMotionPreferences();
+  const canAnimate = preferencesReady && !reducedMotion;
 
   return (
     <motion.div
+      ref={typographyRef}
       className="poster-typography"
-      initial={shouldReduceMotion ? false : "hidden"}
-      animate="visible"
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: 0.2,
-            delayChildren: 0.15,
-          },
-        },
-      }}
+      initial={false}
+      animate={!canAnimate || isInView ? "visible" : "hidden"}
+      variants={textContainerVariants}
     >
       <motion.p
         className="poster-eyebrow"
-        variants={revealVariants}
+        variants={textRevealVariants}
       >
         <span aria-hidden="true" />
         {siteConfig.hero.eyebrow}
       </motion.p>
 
-      <h1>
+      <motion.h1 variants={textContainerVariants}>
         {siteConfig.hero.headlineLines.map((line, index) => (
           <motion.span
             key={line}
             className={index === 2 ? "poster-outline" : undefined}
-            variants={revealVariants}
+            variants={textRevealVariants}
           >
             {line}
           </motion.span>
         ))}
-      </h1>
+      </motion.h1>
 
       <motion.p
         className="poster-tagline"
-        variants={revealVariants}
+        variants={textRevealVariants}
       >
         {siteConfig.hero.description}
       </motion.p>
