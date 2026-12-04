@@ -17,9 +17,9 @@ export default function HomeClosing() {
         </p>
 
         <div className="home-closing__actions">
-          <a href={`mailto:${siteConfig.contact.email}`}>
+          <Link href="/contact">
             GET IN TOUCH <span aria-hidden="true">↗</span>
-          </a>
+          </Link>
           <Link href="/contact">CONTACT DETAILS ↗</Link>
         </div>
 

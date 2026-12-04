@@ -1,4 +1,5 @@
-﻿import { aboutProfile } from "@/data/about-profile";
+import { aboutProfile } from "@/data/about-profile";
+import ResumeLink from "@/components/resume/ResumeLink";
 
 export default function AboutProfile() {
   return (
@@ -19,6 +20,10 @@ export default function AboutProfile() {
           </p>
           <p>{aboutProfile.overview}</p>
           <p>{aboutProfile.approach}</p>
+
+          <div className="about-profile__actions">
+            <ResumeLink label="DOWNLOAD CV" />
+          </div>
         </div>
       </div>
     </section>

@@ -178,11 +178,57 @@
   color: var(--color-graphite);
 }
 
+.hero-action--primary.liquid-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color 500ms ease,
+    border-color 500ms ease,
+    transform 250ms ease;
+}
+
+.hero-action--primary.liquid-button::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: var(--color-graphite);
+  clip-path: ellipse(75% 0% at 50% 100%);
+  content: "";
+  transition: clip-path 750ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.hero-action--primary.liquid-button:hover::before,
+.hero-action--primary.liquid-button:focus-visible::before {
+  clip-path: ellipse(135% 115% at 50% 100%);
+}
+
+.hero-action--primary.liquid-button:hover,
+.hero-action--primary.liquid-button:focus-visible {
+  border-color: var(--color-graphite);
+  background: var(--color-warm-white);
+  color: var(--color-warm-white);
+}
+
+.liquid-button__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.hero-action--primary.liquid-button:focus-visible {
+  outline: 2px solid var(--color-warm-white);
+  outline-offset: 5px;
+}
+
 .hero-action--secondary {
   background: rgba(21, 23, 25, 0.2);
 }
 
-.hero-action span {
+.hero-action > span {
   font-size: 15px;
   transition: transform 250ms ease;
 }

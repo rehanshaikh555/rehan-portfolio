@@ -29,12 +29,14 @@ export default function HeroActions() {
       variants={textContainerVariants}
     >
       <motion.a
-        className="hero-action hero-action--primary"
+        className="hero-action hero-action--primary liquid-button"
         href="#projects"
         variants={textRevealVariants}
       >
-        Explore selected work
-        <span aria-hidden="true">↗</span>
+        <span className="liquid-button__content">
+          Explore selected work
+          <span aria-hidden="true">↗</span>
+        </span>
       </motion.a>
 
       <motion.a

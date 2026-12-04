@@ -2,6 +2,7 @@ import Link from "next/link";
 import NavBrand from "./NavBrand";
 import DesktopNavigation from "./DesktopNavigation";
 import MobileMenu from "./MobileMenu";
+import ResumeLink from "@/components/resume/ResumeLink";
 import "./navigation.css";
 
 export default function Navbar() {
@@ -12,6 +13,11 @@ export default function Navbar() {
         <DesktopNavigation />
 
         <div className="flex items-center gap-3">
+          <ResumeLink
+            label="DOWNLOAD CV"
+            className="header-download hidden md:inline-flex"
+          />
+
           <Link href="/contact" className="header-action hidden md:inline-flex">
             LET&apos;S CONNECT
             <span className="header-action__arrow" aria-hidden="true">

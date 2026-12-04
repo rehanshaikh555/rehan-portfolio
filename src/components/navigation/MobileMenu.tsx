@@ -8,6 +8,7 @@ import { navigationItems } from "@/data/navigation";
 import { useMotionPreferences } from "@/components/animations/MotionProvider";
 import { motionConfig } from "@/components/animations/motion-config";
 import NavigationLink from "./NavigationLink";
+import ResumeLink from "@/components/resume/ResumeLink";
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -145,6 +146,14 @@ export default function MobileMenu() {
                 >
                   LET&apos;S CONNECT ↗
                 </Link>
+              </motion.div>
+
+              <motion.div variants={linkVariants}>
+                <ResumeLink
+                  label="DOWNLOAD CV"
+                  onClick={closeMenu}
+                  className="mobile-navigation__download py-3 text-sm font-medium text-[var(--color-warm-white)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-warm-white)]"
+                />
               </motion.div>
             </div>
           </motion.nav>

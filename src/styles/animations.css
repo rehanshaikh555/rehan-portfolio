@@ -1,4 +1,4 @@
-﻿@keyframes fade-in {
+@keyframes fade-in {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -35,6 +35,14 @@
   animation: dot-pulse 2.5s ease-in-out infinite;
 }
 
+/* Liquid interaction accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-button::before {
+    transition: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -43,5 +51,93 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================================
+   PORTFOLIO LIQUID INTERACTION SYSTEM
+   Shared foundation — Stage 1
+   ========================================================= */
+
+.liquid-interactive {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color 500ms ease,
+    border-color 500ms ease,
+    background-color 500ms ease,
+    transform 300ms ease;
+}
+
+.liquid-interactive::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: var(--color-warm-white);
+  clip-path: ellipse(75% 0% at 50% 100%);
+  content: "";
+  pointer-events: none;
+  transition: clip-path 750ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.liquid-interactive > * {
+  position: relative;
+  z-index: 1;
+}
+
+.liquid-interactive:hover::before,
+.liquid-interactive:focus-visible::before,
+.liquid-interactive:active::before {
+  clip-path: ellipse(135% 115% at 50% 100%);
+}
+
+.liquid-interactive:focus-visible {
+  outline: 2px solid var(--color-warm-white);
+  outline-offset: 5px;
+}
+
+.liquid-link {
+  position: relative;
+  text-decoration: none;
+}
+
+.liquid-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  clip-path: inset(0 100% 0 0);
+  content: "";
+  transition: clip-path 450ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.liquid-link:hover::after,
+.liquid-link:focus-visible::after,
+.liquid-link[aria-current="page"]::after {
+  clip-path: inset(0 0 0 0);
+}
+
+.liquid-surface {
+  transition:
+    border-color 350ms ease,
+    background-color 350ms ease,
+    transform 350ms ease;
+}
+
+.liquid-surface:hover,
+.liquid-surface:focus-within {
+  border-color: rgba(232, 229, 222, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-interactive,
+  .liquid-interactive::before,
+  .liquid-link::after,
+  .liquid-surface {
+    transition: none !important;
   }
 }

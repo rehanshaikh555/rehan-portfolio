@@ -114,6 +114,37 @@
   transform: translate(2px, -2px);
 }
 
+/* CV download action */
+
+.header-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(232, 229, 222, 0.22);
+  padding: 11px 13px;
+  color: var(--color-silver);
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  letter-spacing: 0.07em;
+  transition:
+    color 250ms ease,
+    border-color 250ms ease,
+    background-color 250ms ease;
+}
+
+.header-download:hover {
+  border-color: var(--color-warm-white);
+  background: rgba(232, 229, 222, 0.08);
+  color: var(--color-warm-white);
+}
+
+.mobile-navigation__download {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+}
+
 /* Mobile navigation */
 
 .mobile-navigation-panel {
@@ -133,6 +164,8 @@
 .nav-brand:focus-visible,
 .site-navigation__link:focus-visible,
 .header-action:focus-visible,
+.header-download:focus-visible,
+.mobile-navigation__download:focus-visible,
 .mobile-navigation__contact:focus-visible {
   outline: 2px solid var(--color-warm-white);
   outline-offset: 5px;
@@ -153,6 +186,7 @@
   .site-navigation__link,
   .site-navigation__indicator,
   .header-action,
+  .header-download,
   .header-action__arrow {
     animation: none !important;
     transition: none !important;

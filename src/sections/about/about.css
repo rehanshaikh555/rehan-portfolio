@@ -1,4 +1,4 @@
-﻿.about-hero {
+.about-hero {
   position: relative;
   overflow: hidden;
   padding: clamp(90px, 13vw, 175px) 0 32px;
@@ -106,6 +106,35 @@
   font-size: clamp(21px, 2.3vw, 29px);
   letter-spacing: -.03em;
   line-height: 1.45;
+}
+
+.about-profile__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.about-profile__actions a {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 0 18px;
+  border: 1px solid var(--color-border);
+  color: var(--color-warm-white);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  transition: background var(--duration-fast) ease;
+}
+
+.about-profile__actions a:hover {
+  background: rgba(232,229,222,.08);
+}
+
+.about-profile__actions a:focus-visible {
+  outline: 2px solid var(--color-warm-white);
+  outline-offset: 5px;
 }
 
 .about-education {
